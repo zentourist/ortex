@@ -75,13 +75,16 @@ defimpl Inspect, for: Ortex.Model do
         raise msg
 
       {inputs, outputs} ->
+        {input_doc, _opts} = Inspect.List.inspect(inputs, inspect_opts)
+        {output_doc, _opts} = Inspect.List.inspect(outputs, inspect_opts)
+
         force_unfit(
           concat([
             color("#Ortex.Model<", :map, inspect_opts),
             line(),
-            nest(concat(["  inputs: ", Inspect.Algebra.to_doc(inputs, inspect_opts)]), 2),
+            nest(concat(["  inputs: ", input_doc]), 2),
             line(),
-            nest(concat(["  outputs: ", Inspect.Algebra.to_doc(outputs, inspect_opts)]), 2),
+            nest(concat(["  outputs: ", output_doc]), 2),
             color(">", :map, inspect_opts)
           ])
         )
